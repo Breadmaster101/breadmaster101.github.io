@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teeter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+  <script type="module" crossorigin src="/Teeter/assets/index-C9QoQWNt.js"></script>
+  <link rel="modulepreload" crossorigin href="/Teeter/assets/preload-helper-DNqCUyxQ.js">
+  <link rel="stylesheet" crossorigin href="/Teeter/assets/index-CQ8N_vxu.css">
+</head>
+<body data-screen="front">
+<div class="wallpaper" id="wallpaper" aria-hidden="true"><div class="tiles"></div><div class="shade"></div></div>
+
+<div class="front" id="front" data-screen="title">
+  <section class="front-stage" id="front-stage">
+    <canvas id="front-canvas" aria-hidden="true"></canvas>
+    <div class="front-news" id="front-news" aria-live="polite"></div>
+  </section>
+  <div class="front-body" id="front-body"></div>
+</div>
+<div class="game" id="game">
+  <header class="top">
+    <div class="logo">Teeter</div>
+    <div class="status">
+      <div class="well" id="round"></div>
+      <div class="well" id="turns"></div>
+      <div class="well" id="net" hidden></div>
+    </div>
+    <div class="tools">
+      <div class="sound">
+        <button class="tool" type="button" id="sound" aria-expanded="false" aria-controls="sound-panel">Sound on</button>
+        <div class="volume" id="sound-panel">
+          <label>
+            <span>Volume</span>
+            <input type="range" id="volume" min="0" max="1" step="0.05" />
+          </label>
+          <button class="tool mute-toggle" type="button" aria-pressed="false">Mute</button>
+        </div>
+      </div>
+      <button class="tool" type="button" id="lessons-toggle" aria-pressed="false">Tips on</button>
+      <button class="tool" type="button" id="tuning-toggle" aria-expanded="false">Tuning</button>
+      <button class="tool" type="button" id="leave" hidden>Leave</button>
+    </div>
+  </header>
+
+  <aside class="players win">
+    <div class="title">Scores</div>
+    <ol class="well" id="players"></ol>
+  </aside>
+
+  <section class="stage" id="stage">
+    <canvas id="canvas" aria-label="The tower"></canvas>
+    <div class="overlay">
+      <div class="event" id="event" aria-live="polite"></div>
+      <div class="tip" id="tip" aria-live="polite"></div>
+      <div class="lesson" id="lesson" aria-live="polite"></div>
+      <div class="callers" id="callers" aria-live="polite"></div>
+    </div>
+    <div class="clock" id="clock" hidden></div>
+    <div class="replay" id="replay" hidden>
+      <div class="replay-tag">Replay</div>
+      <div class="replay-caption" id="replay-caption" aria-live="polite"></div>
+      <button class="tool replay-skip" type="button" id="replay-skip">Skip</button>
+    </div>
+  </section>
+
+  <footer class="controls">
+    <div class="pot win">
+      <div class="title" id="pot-title">Pot</div>
+      <div class="body well">
+        <div class="value" id="pot">0</div>
+        <div class="steps" id="steps"></div>
+        <div class="frenzy-mult" id="frenzy-mult" hidden></div>
+        <div class="hold-tools" id="hold-tools" hidden>
+          <button class="btn small flip" type="button" id="flip">Flip</button>
+          <button class="btn small" type="button" data-turn="1" aria-label="Turn left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L3 9 L8 12" /><path d="M3.6 9 A 9 9 0 1 1 6 18" /></svg>
+          </button>
+          <button class="btn small" type="button" data-turn="-1" aria-label="Turn right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 L21 9 L16 12" /><path d="M20.4 9 A 9 9 0 1 0 18 18" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="draft win">
+      <div class="title" id="draft-title">Pieces</div>
+      <ul class="well" id="draft"></ul>
+    </div>
+
+    <div class="actions">
+      <button class="btn push" type="button" id="push"><span id="push-label">Push</span><small id="push-note"></small></button>
+      <button class="btn bank" type="button" id="bank"><span id="bank-label">Bank</span><small id="bank-note"></small></button>
+      <button class="btn call" type="button" id="call" aria-pressed="false" hidden><span id="call-label">Call it</span><small id="call-note"></small></button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="win dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="title" id="modal-title"></div>
+    <div class="dialog-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="modal leave-confirm" id="leave-confirm" hidden>
+  <div class="win dialog" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+    <div class="title" id="leave-title">Leave this game?</div>
+    <div class="dialog-body">
+      <p>You can come back with the same link, and you'll get your seat back.</p>
+      <div class="dialog-buttons">
+        <button class="btn plain" type="button" id="leave-stay">Stay</button>
+        <button class="btn bank" type="button" id="leave-go">Leave</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal maker" id="maker" hidden>
+  <div class="win dialog" role="dialog" aria-modal="true" aria-labelledby="maker-title">
+    <div class="title" id="maker-title"></div>
+    <div class="dialog-body" id="maker-body"></div>
+  </div>
+</div>
+
+<div class="win tuning" id="tuning" hidden>
+  <div class="title">Tuning</div>
+  <div class="tuning-body" id="tuning-body"></div>
+</div>
+
+</body>
+</html>
