@@ -66,5 +66,13 @@
     "description": "A 3D airship delivery game. Crew a ship between floating island mills, hauling wheat and flour in the brief calm at sunset, alone or with friends.",
     "tags": ["Game", "3D", "Multiplayer", "Singleplayer", "PC web"],
     "url": "/Skyhauler/"
+  },
+  {
+    "title": "Teeter",
+    "type": "game",
+    "released": "2026-11-30",
+    "description": "An object stacking party game.",
+    "tags": ["Game", "Multiplayer", "2D", "PC web", "Mobile web"],
+    "url": "/Teeter/"
   }
 ]
